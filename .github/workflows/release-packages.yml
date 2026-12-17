@@ -1,0 +1,73 @@
+name: Build release ZIP packages
+
+on:
+  push:
+    branches:
+      - release/clean-packages-2026-12
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release branch
+        uses: actions/checkout@v4
+
+      - name: Prepare documentation package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/safian-docs
+          rsync -a ./ /tmp/safian-docs/ \
+            --exclude='.git/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='!.env.example' \
+            --exclude='node_modules/' \
+            --exclude='.next/' \
+            --exclude='.vercel/' \
+            --exclude='coverage/' \
+            --exclude='*.tsbuildinfo'
+          cd /tmp
+          zip -qr safian-healthcare-with-documentation.zip safian-docs
+
+      - name: Prepare source-only package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/safian-source
+          rsync -a ./ /tmp/safian-source/ \
+            --exclude='.git/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='!.env.example' \
+            --exclude='node_modules/' \
+            --exclude='.next/' \
+            --exclude='.vercel/' \
+            --exclude='coverage/' \
+            --exclude='*.tsbuildinfo' \
+            --exclude='.vscode/' \
+            --exclude='docs/' \
+            --exclude='*.md' \
+            --exclude='*.mdx'
+          cd /tmp
+          zip -qr safian-healthcare-source-only.zip safian-source
+
+      - name: Upload documentation package
+        uses: actions/upload-artifact@v4
+        with:
+          name: safian-healthcare-with-documentation
+          path: /tmp/safian-healthcare-with-documentation.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload source-only package
+        uses: actions/upload-artifact@v4
+        with:
+          name: safian-healthcare-source-only
+          path: /tmp/safian-healthcare-source-only.zip
+          if-no-files-found: error
+          retention-days: 14
