@@ -1,145 +1,61 @@
 # Safian Healthcare & Medical Supplies
 
-A modern, production-ready e-commerce platform for medical supplies in Kenya. Built with Next.js, Supabase, and optimized for performance.
+A Next.js commerce application for Safian Healthcare & Medical Supplies, serving customers in Kenya. The platform combines a product catalogue, customer accounts, order workflows, WhatsApp-assisted ordering and an administrative interface backed by Supabase.
 
-## 🚀 Quick Start
+## Technology
 
-### 1. Install Dependencies
-```bash
-npm install
-```
+- Next.js App Router and React
+- TypeScript
+- Supabase Auth, PostgreSQL and Storage
+- Tailwind CSS
+- Zustand, Zod, React Hook Form and Recharts
 
-### 2. Set Up Supabase
-1. Create a project at [supabase.com](https://supabase.com)
-2. Run migrations in order from `supabase/migrations/`
-3. Copy `.env.example` to `.env.local` and add your credentials:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-   NEXT_PUBLIC_SITE_URL=https://safianhealthcare.com
-   ```
+## Requirements
 
-### 3. Run Development Server
-```bash
-npm run dev
-```
+- Node.js 20 or later
+- npm
+- A Supabase project with the required schema and storage configuration
 
-## 🛠 Tech Stack
-- **Framework**: Next.js 16 (App Router)
-- **Database & Auth**: Supabase (PostgreSQL)
-- **Styling**: Tailwind CSS
-- **State Management**: Zustand
-- **Validation**: Zod
-- **Charts**: Recharts
+## Local development
 
-## 📱 Features
-- **WhatsApp-First Ordering**: Optimized checkout flow directly to WhatsApp
-- **Real-time Analytics**: Track site traffic and sales in the admin dashboard
-- **Admin Dashboard**: Full control over products, categories, and orders
-- **Mobile Optimized**: Fast loading even on 3G connections
-- **SEO Optimized**: Dynamic sitemaps, structured data, Open Graph tags
-- **Rate Limited**: Protection against abuse on API endpoints
-- **Error Boundaries**: Graceful error handling throughout the app
-- **Input Validation**: Zod schemas for all user inputs
-- **Security Headers**: HSTS, CSP, X-Frame-Options, etc.
+1. Install dependencies: `npm ci`.
+2. Copy `.env.example` to `.env.local`.
+3. Set the Supabase URL, public anon/publishable key and canonical site URL in `.env.local`.
+4. Review and apply SQL migrations in `supabase/migrations/` to your Supabase project.
+5. Start the development server: `npm run dev`.
+6. Open http://localhost:3000.
 
-## 🔐 Admin Setup
-To create an admin user:
-1. Sign up via the website's registration page
-2. Run the following SQL in your Supabase SQL Editor:
-   ```sql
-   UPDATE profiles SET role = 'admin' WHERE email = 'your@email.com';
-   ```
+Never commit local environment files or service-role keys.
 
-## 🚀 Deployment
+## Useful commands
 
-### Vercel (Recommended)
-```bash
-npm install -g vercel
-vercel login
-vercel
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript checks |
+| `npm run build` | Create a production build |
+| `npm start` | Start the production server |
 
-Add environment variables in Vercel dashboard, then:
-```bash
-vercel --prod
-```
+## Project structure
 
-### ⚠️ Important: Custom Domain Setup
-**Don't add to Google Search Console with the Vercel URL!** This will make Google show `your-site.vercel.app` instead of your brand name.
+- `src/app/`: App Router pages, layouts and API route handlers
+- `src/components/`: Reusable interface components
+- `src/lib/`: Configuration, Supabase clients and shared utilities
+- `src/store/`: Client-side state stores
+- `src/types/`: Shared TypeScript types
+- `supabase/migrations/`: Database schema and incremental SQL changes
+- `supabase/email-templates/`: Supabase authentication email templates
+- `public/`: Static assets and search-engine resources
 
-**See [`CUSTOM_DOMAIN_SETUP.md`](CUSTOM_DOMAIN_SETUP.md) for step-by-step instructions.**
+## Documentation
 
-### Environment Variables
-See `.env.example` for all required and optional variables.
+The `docs/` directory contains the system overview, setup instructions, deployment notes, database guide, security review and operational checklist.
 
-**Required:**
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `NEXT_PUBLIC_SITE_URL` (use your custom domain, not Vercel URL)
+## Important security notice
 
-**Optional (with defaults):**
-- `NEXT_PUBLIC_CONTACT_PHONE`
-- `NEXT_PUBLIC_CONTACT_WHATSAPP`
-- `NEXT_PUBLIC_CONTACT_EMAIL`
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID`
+The repository history previously contained a tracked `.env` file. The cleaned release branch removes that file and ignores local environment files. Removing a secret from the latest revision does not remove it from earlier Git history. Treat credentials that may have been stored there as potentially exposed: rotate affected keys, passwords and tokens, review provider logs, and remove sensitive history using an approved repository-history rewrite if required. Never place Supabase service-role keys in a `NEXT_PUBLIC_*` variable.
 
-## 🔒 Security Features
-- Row Level Security (RLS) on all database tables
-- Rate limiting on API endpoints (5 orders/min, 60 analytics/min)
-- Input validation with Zod schemas
-- Security headers (HSTS, CSP, X-Frame-Options)
-- Admin-only routes protected by middleware
-- No exposed secrets or credentials
+## Release status
 
-## 📊 Performance
-- Lighthouse score: 90+ (Performance, Accessibility, Best Practices, SEO)
-- Image optimization with Next.js Image
-- Database indexes for fast queries
-- ISR for static content
-- Minimal JavaScript bundle
-
-## 🧪 Testing
-```bash
-# Run linter
-npm run lint
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-```
-
-## 📞 Contact
-- **Phone**: 0756 597 813
-- **Email**: info@safianhealthcare.com
-- **Location**: Platinum Plaza, Nairobi CBD
-
-## 📄 License
-Proprietary - Safian Healthcare & Medical Supplies © 2026
-
-## 🛠 Development Notes
-
-### Rate Limiting
-Current implementation uses in-memory storage. For production with multiple instances, consider:
-- Upstash Redis
-- Vercel KV
-- Redis Cloud
-
-### Error Tracking
-Consider adding:
-- Sentry for error monitoring
-- LogRocket for session replay
-- PostHog for product analytics
-
-### Future Enhancements
-- [ ] M-Pesa payment integration
-- [ ] Card payment gateway
-- [ ] Real-time order updates (Supabase Realtime)
-- [ ] PWA support
-- [ ] Push notifications
-- [ ] Email notifications
-- [ ] SMS notifications
-- [ ] Inventory management
-- [ ] Multi-currency support
+This package is prepared from the `release/clean-packages-2026-12` branch. Static source review is not a substitute for running the application against a configured Supabase project. See `docs/RELEASE_AUDIT.md` for verification limits and follow-up checks.
